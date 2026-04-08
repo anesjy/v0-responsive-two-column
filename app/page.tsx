@@ -18,22 +18,20 @@ export default function Dashboard() {
     <div className="min-h-screen bg-[#0f172a] text-white flex flex-col">
       {/* Navigation */}
       <nav className="flex items-center justify-between px-6 py-4 border-b border-slate-700/50">
-        <div className="flex items-center gap-2">
-          <div className="w-8 h-8 rounded-lg bg-indigo-500 flex items-center justify-center font-bold text-sm">
-            D
-          </div>
+        <div className="w-9 h-9 rounded-lg bg-indigo-500 flex items-center justify-center font-bold text-lg">
+          A
         </div>
         <div className="flex items-center gap-6 text-sm text-slate-300">
           <a href="#" className="hover:text-white transition-colors">Overview</a>
-          <a href="#" className="hover:text-white transition-colors">Analytics</a>
-          <a href="#" className="hover:text-white transition-colors">Settings</a>
+          <a href="#" className="hover:text-white transition-colors">Projects</a>
+          <a href="#" className="hover:text-white transition-colors">Contact</a>
         </div>
       </nav>
 
       {/* Page Header */}
       <header className="px-6 py-8 border-b border-slate-700/50">
-        <h1 className="text-3xl font-bold text-white">Dashboard</h1>
-        <p className="text-slate-400 mt-1">Welcome back, here is your activity overview</p>
+        <h1 className="text-3xl font-bold text-white">Anes Ahmed</h1>
+        <p className="text-slate-400 mt-1">Junior IT Technician — Network Technology & IT Support</p>
       </header>
 
       {/* Mode Indicator */}
@@ -61,27 +59,33 @@ export default function Dashboard() {
           <div className="space-y-4">
             <ActivityCard
               accentColor="bg-indigo-500"
-              title="Thesis Submitted"
-              description="Completed komvuxarbete on Ubuntu Server SSH hardening and MFA using Google Authenticator and PAM modules."
-              timestamp="This week"
+              title="Manual QA Tester"
+              description="Tested web applications, identified and documented bugs, and collaborated with developers to improve system quality at Nation Dev Stockholm."
+              timestamp="2026"
             />
             <ActivityCard
               accentColor="bg-emerald-500"
-              title="Security Finding Reported"
-              description="Identified and responsibly disclosed a security vulnerability on the Nation.dev exam platform to internship coordinator."
+              title="Security Research"
+              description="Identified and responsibly disclosed a security vulnerability on the Nation.dev exam platform to the internship coordinator."
               timestamp="Recently"
             />
             <ActivityCard
               accentColor="bg-amber-500"
-              title="Job Search Started"
-              description="Actively applying for IT support and servicedesk roles in Stockholm, CV and personal letter ready in Swedish and English."
-              timestamp="Ongoing"
+              title="Thesis: SSH Hardening"
+              description="Completed YH komvuxarbete on Ubuntu Server security using SSH key authentication, MFA with Google Authenticator, UFW firewall, and PAM modules."
+              timestamp="This week"
             />
             <ActivityCard
               accentColor="bg-purple-500"
-              title="AI & QA Experience"
-              description="Experienced in QA testing and exploring AI automation tools to streamline workflows and improve system efficiency."
-              timestamp="Background"
+              title="Network & Cloud Labs"
+              description="Configured VLANs, routing, DNS and DHCP in Cisco Packet Tracer. Launched AWS EC2 instances and managed S3 storage."
+              timestamp="2025–2026"
+            />
+            <ActivityCard
+              accentColor="bg-blue-500"
+              title="AI Web Development"
+              description="Used AI-based tools including v0 and Lovable to build and deploy web applications, demonstrating practical GenAI literacy."
+              timestamp="Ongoing"
             />
           </div>
         </div>
@@ -90,7 +94,7 @@ export default function Dashboard() {
       {/* Footer */}
       <footer className="border-t border-slate-700/50 py-6">
         <p className="text-center text-sm text-slate-500">
-          Built by Anes Ahmed — YH Network Technology, Jensen Campus Stockholm
+          Built by Anes Ahmed — YH Nätverksteknik, Jensen Campus Stockholm | anesjemal1@gmail.com
         </p>
       </footer>
     </div>
@@ -101,31 +105,27 @@ function ProfileCard() {
   return (
     <div className="bg-[#1e293b] rounded-xl p-6">
       <div className="flex items-center gap-4">
-        <div className="w-16 h-16 rounded-full bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center overflow-hidden">
-          <img 
-            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=128&h=128&fit=crop&crop=face" 
-            alt="Anes Ahmed"
-            className="w-full h-full object-cover"
-          />
+        <div className="w-16 h-16 rounded-full bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center text-2xl font-bold text-white">
+          A
         </div>
         <div>
           <h2 className="text-xl font-semibold text-white">Anes Ahmed</h2>
-          <p className="text-slate-400 text-sm">Network Technology Student & IT Support Intern</p>
+          <p className="text-slate-400 text-sm">Junior IT Technician & QA Tester</p>
         </div>
       </div>
       
       <p className="text-slate-300 text-sm mt-4 leading-relaxed">
-        Passionate about network security and IT infrastructure. Currently completing a YH diploma in Network Technology in Stockholm, with hands-on experience in SSH hardening, MFA, and Linux server administration.
+        Driven and service-oriented junior IT technician with a background in network technology. Experienced in IT support, troubleshooting, virtualization, and working with Active Directory, Microsoft 365, AWS, and Linux environments. Currently based in Stockholm.
       </p>
 
       <div className="flex gap-4 mt-6">
         <div className="flex-1 bg-[#0f172a] rounded-lg p-4 text-center">
-          <p className="text-2xl font-bold text-white">3</p>
-          <p className="text-xs text-slate-400 mt-1">Certifications</p>
+          <p className="text-2xl font-bold text-white">4</p>
+          <p className="text-xs text-slate-400 mt-1">Languages</p>
         </div>
         <div className="flex-1 bg-[#0f172a] rounded-lg p-4 text-center">
-          <p className="text-2xl font-bold text-white">12</p>
-          <p className="text-xs text-slate-400 mt-1">Labs Completed</p>
+          <p className="text-2xl font-bold text-white">5</p>
+          <p className="text-xs text-slate-400 mt-1">Labs</p>
         </div>
       </div>
     </div>
@@ -134,9 +134,11 @@ function ProfileCard() {
 
 function SkillsCard() {
   const skills = [
-    { name: "Cisco Networking", percentage: 80, color: "bg-blue-500" },
+    { name: "Windows 10/11", percentage: 85, color: "bg-blue-500" },
+    { name: "Cisco Networking", percentage: 80, color: "bg-cyan-500" },
     { name: "Linux/Ubuntu", percentage: 70, color: "bg-orange-500" },
     { name: "Network Security", percentage: 60, color: "bg-emerald-500" },
+    { name: "AWS Cloud", percentage: 55, color: "bg-amber-500" },
   ]
 
   return (
