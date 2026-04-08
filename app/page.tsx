@@ -15,14 +15,13 @@ export default function Dashboard() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-[#0f172a] text-white">
+    <div className="min-h-screen bg-[#0f172a] text-white flex flex-col">
       {/* Navigation */}
       <nav className="flex items-center justify-between px-6 py-4 border-b border-slate-700/50">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 rounded-lg bg-indigo-500 flex items-center justify-center font-bold text-sm">
             D
           </div>
-          <span className="font-semibold text-lg">Dashboard</span>
         </div>
         <div className="flex items-center gap-6 text-sm text-slate-300">
           <a href="#" className="hover:text-white transition-colors">Overview</a>
@@ -50,7 +49,7 @@ export default function Dashboard() {
       </div>
 
       {/* Main Content */}
-      <main className="p-6">
+      <main className="p-6 flex-1">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto">
           {/* Left Column */}
           <div className="space-y-6">
@@ -62,30 +61,36 @@ export default function Dashboard() {
           <div className="space-y-4">
             <ActivityCard
               accentColor="bg-indigo-500"
-              title="New Project Created"
-              description="You created a new project called 'Marketing Dashboard' with 12 tasks and 3 team members assigned."
-              timestamp="2 hours ago"
+              title="Thesis Submitted"
+              description="Completed komvuxarbete on Ubuntu Server SSH hardening and MFA using Google Authenticator and PAM modules."
+              timestamp="This week"
             />
             <ActivityCard
               accentColor="bg-emerald-500"
-              title="Task Completed"
-              description="Successfully deployed the production build to the staging environment for final review."
-              timestamp="5 hours ago"
+              title="Security Finding Reported"
+              description="Identified and responsibly disclosed a security vulnerability on the Nation.dev exam platform to internship coordinator."
+              timestamp="Recently"
             />
             <ActivityCard
               accentColor="bg-amber-500"
-              title="Team Update"
-              description="Sarah joined your team as a frontend developer. Send her a welcome message to get started."
-              timestamp="1 day ago"
+              title="Job Search Started"
+              description="Actively applying for IT support and servicedesk roles in Stockholm, CV and personal letter ready in Swedish and English."
+              timestamp="Ongoing"
+            />
+            <ActivityCard
+              accentColor="bg-purple-500"
+              title="AI & QA Experience"
+              description="Experienced in QA testing and exploring AI automation tools to streamline workflows and improve system efficiency."
+              timestamp="Background"
             />
           </div>
         </div>
       </main>
 
       {/* Footer */}
-      <footer className="mt-auto border-t border-slate-700/50 py-6">
+      <footer className="border-t border-slate-700/50 py-6">
         <p className="text-center text-sm text-slate-500">
-          Built with Next.js and Tailwind CSS. Responsive at 768px breakpoint.
+          Built by Anes Ahmed — YH Network Technology, Jensen Campus Stockholm
         </p>
       </footer>
     </div>
@@ -98,29 +103,29 @@ function ProfileCard() {
       <div className="flex items-center gap-4">
         <div className="w-16 h-16 rounded-full bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center overflow-hidden">
           <img 
-            src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=128&h=128&fit=crop&crop=face" 
-            alt="Profile avatar"
+            src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=128&h=128&fit=crop&crop=face" 
+            alt="Anes Ahmed"
             className="w-full h-full object-cover"
           />
         </div>
         <div>
-          <h2 className="text-xl font-semibold text-white">Alex Morgan</h2>
-          <p className="text-slate-400 text-sm">Senior Product Designer</p>
+          <h2 className="text-xl font-semibold text-white">Anes Ahmed</h2>
+          <p className="text-slate-400 text-sm">Network Technology Student & IT Support Intern</p>
         </div>
       </div>
       
       <p className="text-slate-300 text-sm mt-4 leading-relaxed">
-        Passionate about creating intuitive user experiences and building products that make a difference. Currently focused on design systems and accessibility.
+        Passionate about network security and IT infrastructure. Currently completing a YH diploma in Network Technology in Stockholm, with hands-on experience in SSH hardening, MFA, and Linux server administration.
       </p>
 
       <div className="flex gap-4 mt-6">
         <div className="flex-1 bg-[#0f172a] rounded-lg p-4 text-center">
-          <p className="text-2xl font-bold text-white">24</p>
-          <p className="text-xs text-slate-400 mt-1">Projects</p>
+          <p className="text-2xl font-bold text-white">3</p>
+          <p className="text-xs text-slate-400 mt-1">Certifications</p>
         </div>
         <div className="flex-1 bg-[#0f172a] rounded-lg p-4 text-center">
-          <p className="text-2xl font-bold text-white">142</p>
-          <p className="text-xs text-slate-400 mt-1">Tasks</p>
+          <p className="text-2xl font-bold text-white">12</p>
+          <p className="text-xs text-slate-400 mt-1">Labs Completed</p>
         </div>
       </div>
     </div>
@@ -129,9 +134,9 @@ function ProfileCard() {
 
 function SkillsCard() {
   const skills = [
-    { name: "HTML", percentage: 90, color: "bg-orange-500" },
-    { name: "CSS", percentage: 75, color: "bg-blue-500" },
-    { name: "JavaScript", percentage: 60, color: "bg-yellow-500" },
+    { name: "Cisco Networking", percentage: 80, color: "bg-blue-500" },
+    { name: "Linux/Ubuntu", percentage: 70, color: "bg-orange-500" },
+    { name: "Network Security", percentage: 60, color: "bg-emerald-500" },
   ]
 
   return (
