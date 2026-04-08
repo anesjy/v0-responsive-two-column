@@ -2,112 +2,180 @@
 
 import { useEffect, useState } from "react"
 
-export default function ResponsiveDemo() {
+export default function Dashboard() {
   const [isTwoColumn, setIsTwoColumn] = useState(false)
 
   useEffect(() => {
     const checkWidth = () => {
       setIsTwoColumn(window.innerWidth >= 768)
     }
-
     checkWidth()
     window.addEventListener("resize", checkWidth)
     return () => window.removeEventListener("resize", checkWidth)
   }, [])
 
   return (
-    <div className="min-h-screen bg-slate-50 p-6 md:p-10">
-      {/* Mode Banner */}
-      <div
-        className={`mb-8 rounded-xl p-4 text-center font-semibold text-lg transition-all border ${
-          isTwoColumn
-            ? "bg-emerald-50 text-emerald-700 border-emerald-200"
-            : "bg-amber-50 text-amber-700 border-amber-200"
-        }`}
-      >
-        {isTwoColumn ? "Two Column Mode" : "One Column Mode"}
-        <span className="block text-sm font-normal mt-1 opacity-75">
-          {isTwoColumn
-            ? "Screen width >= 768px - Content displayed side by side"
-            : "Screen width < 768px - Content stacked vertically"}
-        </span>
-      </div>
-
-      {/* Responsive Grid Layout */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-        {/* Column 1 - Profile Card */}
-        <div>
-          <ProfileCard />
+    <div className="min-h-screen bg-[#0f172a] text-white">
+      {/* Navigation */}
+      <nav className="flex items-center justify-between px-6 py-4 border-b border-slate-700/50">
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 rounded-lg bg-indigo-500 flex items-center justify-center font-bold text-sm">
+            D
+          </div>
+          <span className="font-semibold text-lg">Dashboard</span>
         </div>
+        <div className="flex items-center gap-6 text-sm text-slate-300">
+          <a href="#" className="hover:text-white transition-colors">Overview</a>
+          <a href="#" className="hover:text-white transition-colors">Analytics</a>
+          <a href="#" className="hover:text-white transition-colors">Settings</a>
+        </div>
+      </nav>
 
-        {/* Column 2 - Feed Posts */}
-        <div className="space-y-4">
-          <PostCard
-            title="Getting Started with React"
-            content="Learn the fundamentals of building modern web applications with React and discover best practices for component architecture."
-          />
-          <PostCard
-            title="Design Systems 101"
-            content="Explore how to create consistent, scalable design systems that improve collaboration between designers and developers."
-          />
-          <PostCard
-            title="The Future of Web Development"
-            content="A deep dive into emerging trends and technologies shaping the next generation of web experiences."
-          />
+      {/* Page Header */}
+      <header className="px-6 py-8 border-b border-slate-700/50">
+        <h1 className="text-3xl font-bold text-white">Dashboard</h1>
+        <p className="text-slate-400 mt-1">Welcome back, here is your activity overview</p>
+      </header>
+
+      {/* Mode Indicator */}
+      <div className="px-6 pt-6">
+        <div className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-medium ${
+          isTwoColumn 
+            ? "bg-emerald-500/20 text-emerald-400" 
+            : "bg-amber-500/20 text-amber-400"
+        }`}>
+          <span className={`w-2 h-2 rounded-full ${isTwoColumn ? "bg-emerald-400" : "bg-amber-400"}`} />
+          {isTwoColumn ? "Two Column Mode" : "One Column Mode"}
         </div>
       </div>
 
-      {/* Footer info */}
-      <div className="mt-12 text-center text-sm text-slate-400">
-        <p>Resize your browser window to see the layout change at 768px</p>
-        <p className="mt-1">
-          Built with CSS Grid:{" "}
-          <code className="bg-slate-200 text-slate-600 px-2 py-1 rounded text-xs font-mono">
-            grid-cols-1 md:grid-cols-2
-          </code>
+      {/* Main Content */}
+      <main className="p-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-6xl mx-auto">
+          {/* Left Column */}
+          <div className="space-y-6">
+            <ProfileCard />
+            <SkillsCard />
+          </div>
+
+          {/* Right Column */}
+          <div className="space-y-4">
+            <ActivityCard
+              accentColor="bg-indigo-500"
+              title="New Project Created"
+              description="You created a new project called 'Marketing Dashboard' with 12 tasks and 3 team members assigned."
+              timestamp="2 hours ago"
+            />
+            <ActivityCard
+              accentColor="bg-emerald-500"
+              title="Task Completed"
+              description="Successfully deployed the production build to the staging environment for final review."
+              timestamp="5 hours ago"
+            />
+            <ActivityCard
+              accentColor="bg-amber-500"
+              title="Team Update"
+              description="Sarah joined your team as a frontend developer. Send her a welcome message to get started."
+              timestamp="1 day ago"
+            />
+          </div>
+        </div>
+      </main>
+
+      {/* Footer */}
+      <footer className="mt-auto border-t border-slate-700/50 py-6">
+        <p className="text-center text-sm text-slate-500">
+          Built with Next.js and Tailwind CSS. Responsive at 768px breakpoint.
         </p>
-      </div>
+      </footer>
     </div>
   )
 }
 
 function ProfileCard() {
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
-      {/* Avatar */}
-      <div className="flex flex-col items-center text-center">
-        <div className="w-24 h-24 rounded-full bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center text-white text-3xl font-bold mb-4">
-          JD
+    <div className="bg-[#1e293b] rounded-xl p-6">
+      <div className="flex items-center gap-4">
+        <div className="w-16 h-16 rounded-full bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center overflow-hidden">
+          <img 
+            src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=128&h=128&fit=crop&crop=face" 
+            alt="Profile avatar"
+            className="w-full h-full object-cover"
+          />
         </div>
-        <h2 className="text-xl font-semibold text-slate-800">Jane Doe</h2>
-        <p className="text-slate-500 text-sm mt-1">Product Designer</p>
+        <div>
+          <h2 className="text-xl font-semibold text-white">Alex Morgan</h2>
+          <p className="text-slate-400 text-sm">Senior Product Designer</p>
+        </div>
       </div>
-
-      {/* Bio */}
-      <p className="text-slate-600 text-sm mt-4 text-center leading-relaxed">
-        Passionate about creating intuitive user experiences and building products that make a difference. Based in San Francisco.
+      
+      <p className="text-slate-300 text-sm mt-4 leading-relaxed">
+        Passionate about creating intuitive user experiences and building products that make a difference. Currently focused on design systems and accessibility.
       </p>
 
-      {/* Stats */}
-      <div className="flex justify-center gap-8 mt-6 pt-6 border-t border-slate-100">
-        <div className="text-center">
-          <p className="text-2xl font-bold text-slate-800">2.4k</p>
-          <p className="text-xs text-slate-500 uppercase tracking-wide mt-1">Followers</p>
+      <div className="flex gap-4 mt-6">
+        <div className="flex-1 bg-[#0f172a] rounded-lg p-4 text-center">
+          <p className="text-2xl font-bold text-white">24</p>
+          <p className="text-xs text-slate-400 mt-1">Projects</p>
         </div>
-        <div className="text-center">
-          <p className="text-2xl font-bold text-slate-800">186</p>
-          <p className="text-xs text-slate-500 uppercase tracking-wide mt-1">Posts</p>
+        <div className="flex-1 bg-[#0f172a] rounded-lg p-4 text-center">
+          <p className="text-2xl font-bold text-white">142</p>
+          <p className="text-xs text-slate-400 mt-1">Tasks</p>
         </div>
       </div>
     </div>
   )
 }
 
-function PostCard({ title, content }: { title: string; content: string }) {
+function SkillsCard() {
+  const skills = [
+    { name: "HTML", percentage: 90, color: "bg-orange-500" },
+    { name: "CSS", percentage: 75, color: "bg-blue-500" },
+    { name: "JavaScript", percentage: 60, color: "bg-yellow-500" },
+  ]
+
   return (
-    <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition-shadow">
-      <h3 className="font-semibold text-slate-800 mb-2">{title}</h3>
-      <p className="text-sm text-slate-500 leading-relaxed line-clamp-2">{content}</p>
+    <div className="bg-[#1e293b] rounded-xl p-6">
+      <h3 className="text-lg font-semibold text-white mb-4">Skills</h3>
+      <div className="space-y-4">
+        {skills.map((skill) => (
+          <div key={skill.name}>
+            <div className="flex justify-between text-sm mb-1.5">
+              <span className="text-slate-300">{skill.name}</span>
+              <span className="text-slate-400">{skill.percentage}%</span>
+            </div>
+            <div className="h-2 bg-[#0f172a] rounded-full overflow-hidden">
+              <div 
+                className={`h-full ${skill.color} rounded-full transition-all duration-500`}
+                style={{ width: `${skill.percentage}%` }}
+              />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+function ActivityCard({ 
+  accentColor, 
+  title, 
+  description, 
+  timestamp 
+}: { 
+  accentColor: string
+  title: string
+  description: string
+  timestamp: string
+}) {
+  return (
+    <div className="bg-[#1e293b] rounded-xl p-5 flex gap-4">
+      <div className={`w-1 ${accentColor} rounded-full shrink-0`} />
+      <div className="flex-1 min-w-0">
+        <h3 className="font-semibold text-white">{title}</h3>
+        <p className="text-sm text-slate-400 mt-1 leading-relaxed line-clamp-2">{description}</p>
+        <p className="text-xs text-slate-500 mt-3 text-right">{timestamp}</p>
+      </div>
     </div>
   )
 }
