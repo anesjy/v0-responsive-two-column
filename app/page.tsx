@@ -16,76 +16,53 @@ export default function ResponsiveDemo() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-background p-6 md:p-10">
+    <div className="min-h-screen bg-slate-50 p-6 md:p-10">
       {/* Mode Banner */}
       <div
-        className={`mb-8 rounded-lg p-4 text-center font-semibold text-lg transition-colors ${
+        className={`mb-8 rounded-xl p-4 text-center font-semibold text-lg transition-all border ${
           isTwoColumn
-            ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-900 dark:text-emerald-100"
-            : "bg-amber-100 text-amber-800 dark:bg-amber-900 dark:text-amber-100"
+            ? "bg-emerald-50 text-emerald-700 border-emerald-200"
+            : "bg-amber-50 text-amber-700 border-amber-200"
         }`}
       >
         {isTwoColumn ? "Two Column Mode" : "One Column Mode"}
         <span className="block text-sm font-normal mt-1 opacity-75">
           {isTwoColumn
-            ? "Screen width ≥ 768px — Content displayed side by side"
-            : "Screen width < 768px — Content stacked vertically"}
+            ? "Screen width >= 768px - Content displayed side by side"
+            : "Screen width < 768px - Content stacked vertically"}
         </span>
       </div>
 
       {/* Responsive Grid Layout */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        {/* Column 1 */}
-        <div className="space-y-4">
-          <h2 className="text-xl font-bold text-foreground border-b pb-2">
-            Column One
-          </h2>
-          <Card
-            title="Getting Started"
-            description="Welcome to our responsive layout demo. This card is in the first column and will stack on top when the screen is narrow."
-            color="blue"
-          />
-          <Card
-            title="Features"
-            description="Our platform offers a variety of tools to help you build amazing web applications with ease."
-            color="blue"
-          />
-          <Card
-            title="Documentation"
-            description="Comprehensive guides and API references to help you integrate quickly and efficiently."
-            color="blue"
-          />
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+        {/* Column 1 - Profile Card */}
+        <div>
+          <ProfileCard />
         </div>
 
-        {/* Column 2 */}
+        {/* Column 2 - Feed Posts */}
         <div className="space-y-4">
-          <h2 className="text-xl font-bold text-foreground border-b pb-2">
-            Column Two
-          </h2>
-          <Card
-            title="Resources"
-            description="Access tutorials, code samples, and community forums to accelerate your development."
-            color="purple"
+          <PostCard
+            title="Getting Started with React"
+            content="Learn the fundamentals of building modern web applications with React and discover best practices for component architecture."
           />
-          <Card
-            title="Support"
-            description="Our dedicated team is here to help you with any questions or issues you might encounter."
-            color="purple"
+          <PostCard
+            title="Design Systems 101"
+            content="Explore how to create consistent, scalable design systems that improve collaboration between designers and developers."
           />
-          <Card
-            title="Updates"
-            description="Stay informed about the latest features, improvements, and best practices."
-            color="purple"
+          <PostCard
+            title="The Future of Web Development"
+            content="A deep dive into emerging trends and technologies shaping the next generation of web experiences."
           />
         </div>
       </div>
 
       {/* Footer info */}
-      <div className="mt-10 text-center text-sm text-muted-foreground">
+      <div className="mt-12 text-center text-sm text-slate-400">
         <p>Resize your browser window to see the layout change at 768px</p>
         <p className="mt-1">
           Built with CSS Grid:{" "}
-          <code className="bg-muted px-2 py-1 rounded text-xs">
+          <code className="bg-slate-200 text-slate-600 px-2 py-1 rounded text-xs font-mono">
             grid-cols-1 md:grid-cols-2
           </code>
         </p>
@@ -94,26 +71,43 @@ export default function ResponsiveDemo() {
   )
 }
 
-function Card({
-  title,
-  description,
-  color,
-}: {
-  title: string
-  description: string
-  color: "blue" | "purple"
-}) {
-  const colorClasses =
-    color === "blue"
-      ? "border-l-blue-500 bg-blue-50 dark:bg-blue-950"
-      : "border-l-purple-500 bg-purple-50 dark:bg-purple-950"
-
+function ProfileCard() {
   return (
-    <div
-      className={`rounded-lg border border-border border-l-4 p-4 ${colorClasses}`}
-    >
-      <h3 className="font-semibold text-foreground mb-2">{title}</h3>
-      <p className="text-sm text-muted-foreground">{description}</p>
+    <div className="bg-white rounded-2xl border border-slate-200 p-6 shadow-sm">
+      {/* Avatar */}
+      <div className="flex flex-col items-center text-center">
+        <div className="w-24 h-24 rounded-full bg-gradient-to-br from-indigo-400 to-purple-500 flex items-center justify-center text-white text-3xl font-bold mb-4">
+          JD
+        </div>
+        <h2 className="text-xl font-semibold text-slate-800">Jane Doe</h2>
+        <p className="text-slate-500 text-sm mt-1">Product Designer</p>
+      </div>
+
+      {/* Bio */}
+      <p className="text-slate-600 text-sm mt-4 text-center leading-relaxed">
+        Passionate about creating intuitive user experiences and building products that make a difference. Based in San Francisco.
+      </p>
+
+      {/* Stats */}
+      <div className="flex justify-center gap-8 mt-6 pt-6 border-t border-slate-100">
+        <div className="text-center">
+          <p className="text-2xl font-bold text-slate-800">2.4k</p>
+          <p className="text-xs text-slate-500 uppercase tracking-wide mt-1">Followers</p>
+        </div>
+        <div className="text-center">
+          <p className="text-2xl font-bold text-slate-800">186</p>
+          <p className="text-xs text-slate-500 uppercase tracking-wide mt-1">Posts</p>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+function PostCard({ title, content }: { title: string; content: string }) {
+  return (
+    <div className="bg-white rounded-xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition-shadow">
+      <h3 className="font-semibold text-slate-800 mb-2">{title}</h3>
+      <p className="text-sm text-slate-500 leading-relaxed line-clamp-2">{content}</p>
     </div>
   )
 }
